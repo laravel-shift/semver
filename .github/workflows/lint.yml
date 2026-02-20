@@ -1,4 +1,4 @@
-name: "PHP Lint"
+name: PHP Lint
 
 on:
   - push
@@ -9,26 +9,23 @@ permissions:
 
 jobs:
   tests:
-    name: "Lint"
+    name: Lint
 
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
-        php-version:
-          - "5.3"
-          - "7.4"
-          - "nightly"
+        php-version: ['5.3', '7.4', '8.3', '8.4', '8.5', nightly]
 
     steps:
       - uses: actions/checkout@v6
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "${{ matrix.php-version }}"
+          php-version: ${{ matrix.php-version }}
           coverage: none
 
-      - name: "Lint PHP files"
+      - name: Lint PHP files
         run: |
           hasErrors=0
           for f in $(find src/ tests/ -type f -name '*.php' ! -path '*/vendor/*' ! -path '*/Fixtures/*')

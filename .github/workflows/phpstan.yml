@@ -1,4 +1,4 @@
-name: "PHPStan"
+name: PHPStan
 
 on:
   - push
@@ -9,24 +9,24 @@ permissions:
 
 jobs:
   tests:
-    name: "PHPStan"
+    name: PHPStan
 
     runs-on: ubuntu-latest
 
     strategy:
       matrix:
         include:
-          - php-version: "7.4"
-            phpunit-version-constraint: "^7.5"
-          - php-version: "8.3"
-            phpunit-version-constraint: "^9.6"
+          - php-version: '7.4'
+            phpunit-version-constraint: ^7.5
+          - php-version: '8.3'
+            phpunit-version-constraint: ^9.6
 
     steps:
       - uses: actions/checkout@v6
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "${{ matrix.php-version }}"
+          php-version: ${{ matrix.php-version }}
           coverage: none
 
       - uses: ramsey/composer-install@v3
